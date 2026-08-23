@@ -1,0 +1,9 @@
+# Packages required by the configurations currently tracked in this directory.
+fish
+kitty
+starship
+eza
+ttf-jetbrains-mono-nerd
+papirus-icon-theme
+btop
+fastfetch
