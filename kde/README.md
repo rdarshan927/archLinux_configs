@@ -112,7 +112,15 @@ The KDE configuration script changes only these targeted keys:
 - JetBrainsMono Nerd Font for general and fixed-width text
 - animation duration factor `0.8`
 - KWin blur, translucency, and background contrast effects enabled
+- built-in Breeze window decorations with only minimize, maximize, and close buttons
 - four one-row virtual desktops named Main, Code, Browser, and Misc
+
+The Fish prompt continues to use the existing Starship initialization. The
+theme script now generates `~/.config/starship.toml` with a compact two-line
+prompt: shortened working directory and Git state on the left, command duration
+on the right, and a simple status-colored prompt character. Username and host
+are shown only for remote SSH sessions. Fish aliases and interactive behavior
+are not changed.
 
 The shortcut script checks the existing shortcut file for conflicts before assigning `Meta+Q`, `Meta+1` through `Meta+4`, and `Meta+Shift+1` through `Meta+Shift+4`. Plasma's existing `Meta` launcher shortcut is preserved. Application launch shortcuts remain manual for now because desktop service identifiers and default-browser handling vary between installations.
 

@@ -173,6 +173,68 @@ cat >"$work_dir/fastfetch.jsonc" <<'EOF'
 }
 EOF
 
+cat >"$work_dir/starship.toml" <<EOF
+# Generated from themes/$theme/palette.conf. Do not edit this installed file.
+format = """\
+\$username\
+\$hostname\
+\$directory\
+\$git_branch\
+\$git_status\
+\$line_break\
+\$character"""
+right_format = "\$cmd_duration"
+add_newline = false
+palette = "tokyo_night"
+
+[palettes.tokyo_night]
+background = "$BACKGROUND"
+foreground = "$FOREGROUND"
+muted = "$MUTED"
+blue = "$BLUE"
+cyan = "$CYAN"
+green = "$GREEN"
+magenta = "$MAGENTA"
+red = "$RED"
+yellow = "$YELLOW"
+
+[username]
+show_always = false
+style_user = "bold cyan"
+format = "[\$user](\$style)"
+
+[hostname]
+ssh_only = true
+style = "bold magenta"
+format = "[@\$hostname ](\$style)"
+
+[directory]
+style = "bold blue"
+truncation_length = 3
+truncate_to_repo = false
+read_only = " 󰌾"
+format = "[\$path](\$style)[\$read_only](\$read_only_style) "
+
+[git_branch]
+symbol = " "
+style = "magenta"
+format = "[\$symbol\$branch](\$style) "
+
+[git_status]
+style = "yellow"
+format = "[\$all_status\$ahead_behind](\$style)"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold cyan)"
+
+[cmd_duration]
+min_time = 2000
+style = "muted"
+format = "[took \$duration](\$style)"
+EOF
+
 cat >"$work_dir/btop.theme" <<EOF
 # Generated from themes/$theme/palette.conf. Do not edit this installed file.
 theme[main_bg]="$BACKGROUND"
@@ -252,6 +314,7 @@ log "Applying $THEME_NAME theme assets"
 install_generated "$work_dir/$KDE_COLOR_SCHEME.colors" "${XDG_DATA_HOME:-$HOME/.local/share}/color-schemes/$KDE_COLOR_SCHEME.colors"
 install_generated "$work_dir/kitty.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/kitty/themes/current.conf"
 install_generated "$work_dir/fastfetch.jsonc" "${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/config.jsonc"
+install_generated "$work_dir/starship.toml" "${XDG_CONFIG_HOME:-$HOME/.config}/starship.toml"
 install_generated "$work_dir/btop.theme" "${XDG_CONFIG_HOME:-$HOME/.config}/btop/themes/$theme.theme"
 set_btop_theme
 
